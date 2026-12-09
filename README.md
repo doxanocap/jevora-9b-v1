@@ -24,7 +24,6 @@
   <a href="#quick-start">Quick start</a> ·
   <a href="#use-cases">Use cases</a> ·
   <a href="#results">Results</a> ·
-  <a href="#the-jevora-family">Jevora family</a> ·
   <a href="https://huggingface.co/kadirbekovvv/jevora-9b-v1">Details on Hugging Face</a>
 </p>
 
@@ -112,17 +111,6 @@ Input is limited to 8192 rendered tokens and oversized requests are rejected, no
 There is no hosted endpoint and no authentication in the local server. Full installation notes,
 download sizes and the historical V1 package are on [Hugging Face](https://huggingface.co/kadirbekovvv/jevora-9b-v1).
 
-## The Jevora family
-
-| Model | Base | Parameters | Decision Index public 0.3 | Status |
-| --- | --- | ---: | ---: | --- |
-| **Jevora 9B · V1.6** | Qwen3.5-9B | 9.13B | **49.83** | Published, this repository |
-| Jevora 27B · V1.7 | Qwen3.5-27B | 27.36B | 59.52 | In preparation, not yet public |
-
-Separate repositories and separate runs; the rows differ in base model, training run and
-checkpoint, so the difference is not a controlled scaling result. The 27B score is a research
-run on the same public 0.3 panel and is not yet backed by a published package.
-
 ## Links
 
 [Model on Hugging Face](https://huggingface.co/kadirbekovvv/jevora-9b-v1) ·
@@ -131,6 +119,6 @@ run on the same public 0.3 panel and is not yet backed by a published package.
 [Licenses](LICENSES.md) ·
 [Aggregate evidence](assets/v16-evidence.json)
 
-Code and weights are Apache-2.0 ([LICENSE](LICENSE)); source datasets keep their own terms
-([LICENSES.md](LICENSES.md), [NOTICE](NOTICE)). Training data, raw predictions and private research
+Code and weights are Apache-2.0 ([LICENSE](LICENSE)); third-party terms are in
+[LICENSES.md](LICENSES.md) and [NOTICE](NOTICE). Training data, raw predictions and private research
 tooling are not in this repository.
