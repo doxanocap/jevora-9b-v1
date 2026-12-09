@@ -31,7 +31,7 @@ model-index:
       url: https://github.com/apolinario/decision-index/tree/25c6ec7b6b5f44a216c63c3a700de3a9c6d6699d
 ---
 
-<p align="center"><img alt="jevora. N options in. One choice and a probability for every option. One forward pass." src="assets/brand/banner-light.svg" width="100%"></p>
+<p align="center"><img alt="jevora. N options in. One choice and a probability for every option. One forward pass." src="assets/brand/banner-dark.svg" width="100%"></p>
 
 # Jevora 9B · V1.6
 
@@ -106,7 +106,7 @@ checkpoint (update 71,327), temperature 1.
 The headline comes from the official scorer: 37 benchmarks in five areas with fixed weights, chance correction and
 coverage adjustment. Summary coverage and scoreable coverage use different denominators; do not substitute one for the other.
 
-<p align="center"><img alt="Decision Index public 0.3, skill points: GLiDE 9B 68.77, Bespoke Nimble 9B v3 57.19, Sieve 9B v2 53.35, Jevora 9B V1.6 49.83, JPT-9B 46.96, vLLM-SR Decision 2.0 Lux 9B 46.76" src="assets/charts/hf/di-comparison.svg" width="760"></p>
+<p align="center"><img alt="Decision Index public 0.3, skill points: GLiDE 9B 68.77, Bespoke Nimble 9B v3 57.19, Sieve 9B v2 53.35, Jevora 9B V1.6 49.83, JPT-9B 46.96, vLLM-SR Decision 2.0 Lux 9B 46.76" src="assets/charts/di-comparison.svg" width="760"></p>
 
 The other rows come from the organizers' board snapshot of 2026-11-06 (public 0.3 column, same 37-benchmark panel) and
 list parameter counts as reported there. Jevora is our own saved run, not an official board row. This is a descriptive
@@ -115,7 +115,7 @@ ranking or a claim of leaderboard acceptance. Sources and SHA256 of the snapshot
 [BENCHMARKS](https://github.com/doxanocap/jevora-9b-v1/blob/main/docs/BENCHMARKS.md#model-comparison-sources),
 [`assets/di-public-0.3-peers.json`](assets/di-public-0.3-peers.json).
 
-<p align="center"><img alt="Jevora 9B V1.6 by area, skill points: Tools and automation 69.2, Retrieval and classification 54.5, Language understanding 53.8, Arts and human taste 34.5, Knowledge and reasoning 34.4" src="assets/charts/hf/di-areas.svg" width="760"></p>
+<p align="center"><img alt="Jevora 9B V1.6 by area, skill points: Tools and automation 69.2, Retrieval and classification 54.5, Language understanding 53.8, Arts and human taste 34.5, Knowledge and reasoning 34.4" src="assets/charts/di-areas.svg" width="760"></p>
 
 | Area | Skill (points, 0 to 100) |
 | --- | ---: |
@@ -144,7 +144,7 @@ K-way supervised decision loss; no generated chain-of-thought. Option order is p
 adjusted accordingly (seed 17). The fixed schedule is about 1.5 presentations per record on average, so records need not have equal exposure.
 Training data and tooling are not part of this release.
 
-<p align="center"><img alt="Training loss: window mean cross-entropy in nats versus optimizer updates" src="assets/charts/hf/training-loss.svg" width="760"></p>
+<p align="center"><img alt="Training loss: window mean cross-entropy in nats versus optimizer updates" src="assets/charts/training-loss.svg" width="760"></p>
 
 Mean training cross-entropy over 36 windows covering all 71,327 updates (the first and last means are 0.5458 and 0.2584
 nats). This is a training measurement, not an independent evaluation.
@@ -153,7 +153,7 @@ nats). This is a training measurement, not an independent evaluation.
 
 The 352-case development set was used to select the checkpoint, so it is not an independent test.
 
-<p align="center"><img alt="Dev352 group macro trajectory and raw accuracy before training and after saved-weight reload" src="assets/charts/hf/dev-accuracy.svg" width="760"></p>
+<p align="center"><img alt="Dev352 group macro trajectory and raw accuracy before training and after saved-weight reload" src="assets/charts/dev-accuracy.svg" width="760"></p>
 
 - Saved-weight raw accuracy: 235/352 (66.76%) before training and 254/352 (72.16%) after reload, +5.40 points.
   Paired outcomes: 42 corrected, 23 regressed, 75 wrong both times, 212 correct both times.
@@ -163,7 +163,7 @@ The 352-case development set was used to select the checkpoint, so it is not an 
 
 ## Calibration and limitations
 
-<p align="center"><img alt="Dev352 NLL trajectory with the before-training reference" src="assets/charts/hf/dev-nll.svg" width="760"></p>
+<p align="center"><img alt="Dev352 NLL trajectory with the before-training reference" src="assets/charts/dev-nll.svg" width="760"></p>
 
 V1.6 uses **temperature 1 with no fitted calibration**. Higher development accuracy did not improve probability quality
 on the selection set:

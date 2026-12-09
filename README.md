@@ -1,4 +1,4 @@
-<p align="center"><img alt="jevora. N options in. One choice and a probability for every option. One forward pass." src="assets/brand/banner-light.svg" width="100%"></p>
+<p align="center"><img alt="jevora. N options in. One choice and a probability for every option. One forward pass." src="assets/brand/banner-dark.svg" width="100%"></p>
 
 # Jevora 9B · V1.6
 
@@ -42,12 +42,7 @@ the published package; see [Use cases](#use-cases).
 
 ## Results
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/charts/di-comparison-dark.svg">
-    <img alt="Decision Index public 0.3, skill points: GLiDE 9B 68.77, Bespoke Nimble 9B v3 57.19, Sieve 9B v2 53.35, Jevora 9B V1.6 49.83, JPT-9B 46.96, vLLM-SR Decision 2.0 Lux 9B 46.76" src="assets/charts/di-comparison-light.svg" width="760">
-  </picture>
-</p>
+<p align="center"><img alt="Decision Index public 0.3, skill points: GLiDE 9B 68.77, Bespoke Nimble 9B v3 57.19, Sieve 9B v2 53.35, Jevora 9B V1.6 49.83, JPT-9B 46.96, vLLM-SR Decision 2.0 Lux 9B 46.76" src="assets/charts/di-comparison.svg" width="760"></p>
 
 Skill points are chance-corrected and coverage-adjusted, 0 to 100; they are not accuracy.
 Jevora is our own saved run on the public 0.3 panel; the other rows come from the organizers'
@@ -55,12 +50,7 @@ board snapshot of 2026-11-06. This is a descriptive comparison of separate runs,
 rank. Sources and hashes: [BENCHMARKS](docs/BENCHMARKS.md#model-comparison-sources),
 [`assets/di-public-0.3-peers.json`](assets/di-public-0.3-peers.json).
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/charts/di-areas-dark.svg">
-    <img alt="Jevora 9B V1.6 by area, skill points: Tools and automation 69.2, Retrieval and classification 54.5, Language understanding 53.8, Arts and human taste 34.5, Knowledge and reasoning 34.4" src="assets/charts/di-areas-light.svg" width="760">
-  </picture>
-</p>
+<p align="center"><img alt="Jevora 9B V1.6 by area, skill points: Tools and automation 69.2, Retrieval and classification 54.5, Language understanding 53.8, Arts and human taste 34.5, Knowledge and reasoning 34.4" src="assets/charts/di-areas.svg" width="760"></p>
 
 Tools and automation is the strongest area; knowledge and reasoning is the weakest. Probabilities
 are not calibrated (temperature 1). Training, loss, NLL, calibration and every caveat are on the
