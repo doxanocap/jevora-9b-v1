@@ -40,6 +40,6 @@
   "generator": "scripts/release/readme_assets (private research repository)",
   "inputs_sha256": {
     "di-public-0.3-peers.json": "b8f554fa35490f61783f77dc8ecf1b71f33e2616aca52d688dbf6e9f7a429792",
-    "v16-evidence.json": "633fd82d12304cde087f11a5a2dfdceeea2afe7320758d095ba7f2479217bf48"
+    "v16-evidence.json": "55efdfa866ce2362f66a5e12b2e0b823d757a5c33e12c67f5233f8be38b462f7"
   }
 }

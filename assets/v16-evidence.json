@@ -219,7 +219,6 @@
   },
   "training": {
     "rows": 380411,
-    "unique_families": 289655,
     "presentations": 570616,
     "model_tokens": 220636058
   },

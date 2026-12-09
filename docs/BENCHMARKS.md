@@ -45,7 +45,7 @@ generated `2026-11-06T09:05:08Z`; checked November 7, 2026.
   anew here. Counting conventions can differ, and a model's nominal “9B”
   label need not equal its served count. No memory or speed equivalence follows.
 - Compatibility: `suite.panel_id=decision-index-0.3`, 37 counted benchmarks,
-  identical area membership and weights, and matching base-row corpus hash
+  identical area membership and weights, and matching base-row hash
   `b2b56d6fb636837ca469e689087bdbf373dda8de7638aa2da6793e6eda0792d5`
   in the saved Jevora scores and board snapshot. The snapshot's 42-benchmark
   catalog includes five benchmarks outside the index. The
@@ -60,7 +60,7 @@ an inference-speed ranking or evidence of Jevora's leaderboard acceptance.
 
 ## Recorded V1.6 measurements
 
-Selected weights: `train-a1`, update 71,327, temperature 1 (uncalibrated).
+Selected weights: update 71,327, temperature 1 (uncalibrated).
 Official runner revision:
 `25c6ec7b6b5f44a216c63c3a700de3a9c6d6699d`.
 
@@ -105,7 +105,7 @@ and private research reports are not included in this repository.
 
 Dev352 is selection data: saved-weight accuracy is 254/352 (72.16%), compared
 with 235/352 before training. The selected in-memory group macro score is
-65.4599%, and its per-source counts imply 256/352. Raw accuracy and group macro
+65.4599%, and its per-slice counts imply 256/352. Raw accuracy and group macro
 weight records differently. The reload discrepancy is documented in the
 [model card](MODEL_CARD.md); neither development measurement is an independent
 final test. No V1.6 final-set or JevBench result is included here.

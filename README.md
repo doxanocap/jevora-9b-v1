@@ -1,31 +1,27 @@
-<p align="center">
-  <a href="https://huggingface.co/kadirbekovvv/jevora-9b-v1">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-dark.svg">
-      <img alt="jevora. N options in. One choice and a probability for every option. One forward pass." src="assets/brand/banner-light.svg" width="100%">
-    </picture>
-  </a>
-</p>
+<p align="center"><img alt="jevora. N options in. One choice and a probability for every option. One forward pass." src="assets/brand/banner-light.svg" width="100%"></p>
 
-<h1 align="center">Jevora 9B · V1.6</h1>
-
-<p align="center">
-  A decision model: give it a request and 2 to 255 options, get one choice and a probability for every option.
-</p>
+# Jevora 9B · V1.6
 
 <p align="center">
   <a href="https://huggingface.co/kadirbekovvv/jevora-9b-v1"><img alt="Hugging Face" src="https://img.shields.io/badge/Hugging%20Face-model-0B1220"></a>
   <a href="LICENSE"><img alt="License Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-3D5AFE"></a>
   <a href="docs/BENCHMARKS.md"><img alt="Decision Index public 0.3: 49.83" src="https://img.shields.io/badge/DI%20public%200.3-49.83-FFB020"></a>
-  <img alt="9.13B parameters" src="https://img.shields.io/badge/params-9.13B-344054">
 </p>
 
-<p align="center">
-  <a href="#quick-start">Quick start</a> ·
-  <a href="#use-cases">Use cases</a> ·
-  <a href="#results">Results</a> ·
-  <a href="https://huggingface.co/kadirbekovvv/jevora-9b-v1">Details on Hugging Face</a>
-</p>
+A decision model. It reads a request and 2 to 255 ordered options and returns the index of one choice plus a probability for every option, in a single forward pass and without generating text.
+
+| | |
+| --- | --- |
+| Decision Index public 0.3 | **49.83** skill points (0 to 100; not accuracy) |
+| Base model | [`Qwen/Qwen3.5-9B`](https://huggingface.co/Qwen/Qwen3.5-9B/tree/ef3d031a90d340a92d71f83ec17d054e100ce713), revision `ef3d031a` |
+| Adaptation | LoRA rank 64 plus a trainable decision head, BF16 |
+| Parameters | 9,127,961,088 total, 174,157,824 trainable |
+| Probabilities | temperature 1, **uncalibrated** |
+| License | Apache-2.0 (third-party terms: [LICENSES.md](https://github.com/doxanocap/jevora-9b-v1/blob/main/LICENSES.md)) |
+
+[Hugging Face](https://huggingface.co/kadirbekovvv/jevora-9b-v1) · [GitHub](https://github.com/doxanocap/jevora-9b-v1) · [Model card](https://github.com/doxanocap/jevora-9b-v1/blob/main/docs/MODEL_CARD.md) · [Benchmarks](https://github.com/doxanocap/jevora-9b-v1/blob/main/docs/BENCHMARKS.md) · [Licenses](https://github.com/doxanocap/jevora-9b-v1/blob/main/LICENSES.md)
+
+<p align="center"><a href="#quick-start">Quick start</a> · <a href="#use-cases">Use cases</a> · <a href="#results">Results</a> · <a href="https://huggingface.co/kadirbekovvv/jevora-9b-v1">Details on Hugging Face</a></p>
 
 ## What it does
 

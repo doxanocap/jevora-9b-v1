@@ -31,16 +31,11 @@ model-index:
       url: https://github.com/apolinario/decision-index/tree/25c6ec7b6b5f44a216c63c3a700de3a9c6d6699d
 ---
 
-<p align="center">
-  <img alt="jevora. N options in. One choice and a probability for every option. One forward pass." src="assets/brand/banner-light.svg" width="100%">
-</p>
+<p align="center"><img alt="jevora. N options in. One choice and a probability for every option. One forward pass." src="assets/brand/banner-light.svg" width="100%"></p>
 
 # Jevora 9B · V1.6
 
-A decision model. It reads a request and 2 to 255 ordered options and returns the index of one
-choice plus a probability for every option, in a single forward pass and without generating text.
-Overview, use cases and the loader code live in the
-[GitHub repository](https://github.com/doxanocap/jevora-9b-v1); this card holds the technical details.
+A decision model. It reads a request and 2 to 255 ordered options and returns the index of one choice plus a probability for every option, in a single forward pass and without generating text.
 
 | | |
 | --- | --- |
@@ -49,7 +44,9 @@ Overview, use cases and the loader code live in the
 | Adaptation | LoRA rank 64 plus a trainable decision head, BF16 |
 | Parameters | 9,127,961,088 total, 174,157,824 trainable |
 | Probabilities | temperature 1, **uncalibrated** |
-| License | Apache-2.0 (third-party terms: [LICENSES.md](LICENSES.md)) |
+| License | Apache-2.0 (third-party terms: [LICENSES.md](https://github.com/doxanocap/jevora-9b-v1/blob/main/LICENSES.md)) |
+
+[Hugging Face](https://huggingface.co/kadirbekovvv/jevora-9b-v1) · [GitHub](https://github.com/doxanocap/jevora-9b-v1) · [Model card](https://github.com/doxanocap/jevora-9b-v1/blob/main/docs/MODEL_CARD.md) · [Benchmarks](https://github.com/doxanocap/jevora-9b-v1/blob/main/docs/BENCHMARKS.md) · [Licenses](https://github.com/doxanocap/jevora-9b-v1/blob/main/LICENSES.md)
 
 ## Model details
 
@@ -63,11 +60,11 @@ Overview, use cases and the loader code live in the
   autoregressive answer decoding.
 - **Limits.** 2 to 255 non-empty options; at most 8192 rendered tokens. Oversized input is rejected, never truncated.
 - **Not provided.** No free-text answer, rationale or tool call, no vision, no hosted endpoint, no standard
-  Transformers pipeline. It is a custom loader.
+  Transformers pipeline. It is a custom loader; its source is in [`src/jevora`](https://github.com/doxanocap/jevora-9b-v1/tree/main/src/jevora).
 
 ## Quick start
 
-Code is in the [GitHub repository](https://github.com/doxanocap/jevora-9b-v1) (Python 3.13, [uv](https://docs.astral.sh/uv/)).
+Code is in the [GitHub repository](https://github.com/doxanocap/jevora-9b-v1) (Python 3.13, [uv](https://docs.astral.sh/uv/)); ready-made requests for common tasks (ticket routing, tool choice, classification, ranking, LLM judge) are in its [use cases](https://github.com/doxanocap/jevora-9b-v1#use-cases) and [`examples/`](https://github.com/doxanocap/jevora-9b-v1/tree/main/examples).
 The model package is the `jevora-9b-v1/` folder of this repository, downloaded at a pinned revision and verified before loading.
 
 ```bash
@@ -89,7 +86,7 @@ curl -sS http://127.0.0.1:8080/decision -H 'content-type: application/json' \
 
 Use a fresh `--local-dir` for each revision and keep earlier downloads for rollback. The BF16 weights of the
 historical V1 package are about 18 GB; leave disk space for the package and RAM or VRAM beyond the raw weight size.
-This project does not claim a universal minimum. `make example` runs one decision on the package; `make api-check`
+This project does not claim a universal minimum. The [Makefile](https://github.com/doxanocap/jevora-9b-v1/blob/main/Makefile) targets: `make example` runs one decision on the package, `make cases` runs the five use-case requests, `make api-check`
 exercises the HTTP contract on a real loaded package. The local server has no authentication.
 
 ## Results
@@ -184,7 +181,7 @@ Measured weaknesses: full-state execution and multi-condition instructions on de
 and arts performance on the public benchmark. A strong Tools score does not establish reliable execution of action
 sequences. Accuracy depends on option count, order, wording and domain. There is no independent final-set result for V1.6
 and no controlled comparison against the historical Full SFT model. Validate on your own domain and option construction
-before consequential use. Full model card: [`docs/MODEL_CARD.md`](https://github.com/doxanocap/jevora-9b-v1/blob/main/docs/MODEL_CARD.md).
+before consequential use. Full model card: [`docs/MODEL_CARD.md`](https://github.com/doxanocap/jevora-9b-v1/blob/main/docs/MODEL_CARD.md). Benchmark contract and reproduction: [`docs/BENCHMARKS.md`](https://github.com/doxanocap/jevora-9b-v1/blob/main/docs/BENCHMARKS.md).
 
 ## Inference scope
 
@@ -224,5 +221,5 @@ The historical V1 used different evaluation sets and a different recipe; its num
 
 ## License
 
-[LICENSE](LICENSE) covers project code and derivative weights under Apache-2.0. [LICENSES.md](LICENSES.md) and
-[NOTICE](NOTICE) preserve upstream attribution. The release includes no training data, raw predictions, private machine paths or full research reports.
+[LICENSE](LICENSE) covers project code and derivative weights under Apache-2.0. [LICENSES.md](https://github.com/doxanocap/jevora-9b-v1/blob/main/LICENSES.md) and
+[NOTICE](https://github.com/doxanocap/jevora-9b-v1/blob/main/NOTICE) preserve upstream attribution. The release includes no training data, raw predictions, private machine paths or full research reports.
