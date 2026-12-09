@@ -1,40 +1,21 @@
 # Model card: Jevora 9B V1.6
 
-## Model identity and use
+A decision model. It reads a request and 2 to 255 ordered options and returns the zero-based index of one choice plus one softmax probability per option, in a single forward pass. It does not generate a free-text answer, rationale or tool call: your application supplies the candidate answers or actions.
 
-Jevora 9B V1.6 selects among supplied answers in one forward pass. It reads
-text and 2–255 ordered options, returning a zero-based choice and one softmax
-probability per option. It does not generate a free-text answer, rationale or
-tool call. Applications provide the candidate actions or answers themselves.
-
-This card describes the selected weights from `jevora-9b-v1.6-01/train-a1`,
-update 71,327. It is the fixed model description embedded in the inference
-package. Package verification, availability and exact download revisions are
-recorded separately in the release README and publication receipt. A research
-checkpoint measurement alone does not establish public-package parity.
-
-Public inference repository:
-[doxanocap/jevora-9b-v1](https://github.com/doxanocap/jevora-9b-v1).
-Project-owned inference code and derivative weights: Apache-2.0. Upstream
-components and source data retain their own terms; see `LICENSES.md`.
+This card is the fixed description embedded in the model package. Download instructions, pinned revisions and the manifest hash are in the [README](https://github.com/doxanocap/jevora-9b-v1#readme) and on the [Hugging Face page](https://huggingface.co/kadirbekovvv/jevora-9b-v1). Code and derivative weights are Apache-2.0; upstream terms are in `LICENSES.md`.
 
 ## Architecture
 
-- Base: [Qwen/Qwen3.5-9B](https://huggingface.co/Qwen/Qwen3.5-9B/tree/ef3d031a90d340a92d71f83ec17d054e100ce713),
-  revision `ef3d031a90d340a92d71f83ec17d054e100ce713`, the post-trained variant.
-- Readout: hidden state at the last non-padding prompt token → trainable
-  bias-free 4096 × 255 decision head → first K logits → softmax(logits / T).
-  Head initialization uses pretrained LM-head answer tokens.
-- LoRA: rank 64, alpha 128, dropout 0; attention/Gated DeltaNet/MLP projections.
-  Frozen base weights, BF16 trainable adapters and head. 174,157,824 trainable
-  parameters, including 173,113,344 adapter parameters; 9,127,961,088 total.
-- Prompt: `jevora-v0.2-lm-head-codes`, state plus ordered letter-coded options
-  ending in `Answer:`. All task text belongs in `context`.
-- 2–255 non-empty options; zero-based `choice` and one probability per option.
-  All K candidates share one prompt; there is no autoregressive answer decoding.
-- Maximum rendered input: 8192 tokens. No silent truncation.
-- As-is probability policy: temperature 1, **uncalibrated**. No held-out
-  temperature fit or associated calibrated-confidence claim.
+| Property | Value |
+| --- | --- |
+| Base model | [`Qwen/Qwen3.5-9B`](https://huggingface.co/Qwen/Qwen3.5-9B/tree/ef3d031a90d340a92d71f83ec17d054e100ce713), revision `ef3d031a90d340a92d71f83ec17d054e100ce713` (post-trained variant) |
+| Readout | Hidden state at the last non-padding prompt token, then a bias-free 4096 x 255 decision head, the first K logits for K options, then `softmax(logits / T)`. The head is initialized from the pretrained LM-head rows of the answer tokens. |
+| Adaptation | LoRA rank 64, alpha 128, dropout 0, on attention, Gated DeltaNet and MLP projections. Base weights are frozen. |
+| Precision | BF16 for the backbone, adapters and head |
+| Parameters | 9,127,961,088 total; 174,157,824 trainable, of which 173,113,344 are adapters |
+| Prompt | `jevora-v0.2-lm-head-codes`: state plus ordered letter-coded options ending in `Answer:`. All task text, including the question, goes in `context`. All K options share one prompt; there is no autoregressive answer decoding. |
+| Limits | 2 to 255 non-empty options; at most 8192 rendered tokens. Oversized input is rejected, never truncated. |
+| Probabilities | Temperature 1, **uncalibrated**. No temperature fit and no calibrated-confidence claim. |
 
 ## Training
 
@@ -42,36 +23,29 @@ components and source data retain their own terms; see `LICENSES.md`.
 | --- | --- |
 | Training records | 380,411 |
 | Presentations / scheduled model tokens | 570,616 / 220,636,058 |
-| Updates / selected step | 71,327 / 71,327 |
-| Global batch | 8 = microbatch 1 × accumulation 8, one GPU |
-| Optimizer / LR / weight decay | AdamW / 2e-5 / 0.01 |
-| Schedule | 3,566 warmup updates; cosine to 0.1 × peak LR |
-| Gradient clipping | 1.0 |
-| Device / peak allocated memory | One H100 PCIe / 22.3 GiB |
+| Updates | 71,327 |
+| Global batch | 8 (microbatch 1 x accumulation 8), one GPU |
+| Optimizer, learning rate, weight decay | AdamW, 2e-5, 0.01 |
+| Schedule | 3,566 warmup updates, cosine to 0.1 x peak LR; gradient clipping 1.0 |
+| Hardware | One H100 PCIe, peak allocated memory 22.3 GiB |
 
-Training uses K-way supervised decision loss, not generated chain-of-thought.
-The fixed presentation schedule is approximately 1.5 presentations per record
-on average; records need not have equal exposure. Training permutes option
-order with the target adjusted accordingly (seed 17).
-Tasks cover classification, evidence-based decisions, reasoning and action
-selection. Training inputs retain research-only verification status; this
-release does not claim exhaustive semantic verification of every record.
-Raw records and training tooling are outside the inference release. Their
-redistribution terms remain separate from the model's Apache-2.0 license.
+K-way supervised decision loss; no generated chain-of-thought. Option order is permuted during training with the target adjusted accordingly (seed 17). The fixed schedule is about 1.5 presentations per record on average, so records need not have equal exposure. Training data and tooling are not part of this release.
 
 ## Evaluation
 
-Decision Index **public 0.3**: 49.83 balanced skill, 62.28 balanced raw,
-48.47 breadth skill. Official runner revision
-`25c6ec7b6b5f44a216c63c3a700de3a9c6d6699d`. Out of 140,620 requests,
-140,299 were answered, 321 declared unsupported and none failed technically.
-The public index is a fixed weighted aggregate across 37 benchmarks and five
-areas, with chance correction and coverage adjustment. It is not accuracy.
-No organizers' private Full score, JevBench result or leaderboard rank is
-part of this evidence. The runner's recorded median request latency is
-46.06 ms on this H100 run; this is not hosted API latency or the organizers' latency test.
+**Decision Index public 0.3**, official runner revision `25c6ec7b6b5f44a216c63c3a700de3a9c6d6699d`.
 
-| Area | Chance-corrected, coverage-adjusted skill (points, 0–100) |
+| Measurement | Result |
+| --- | ---: |
+| Public balanced skill (chance-corrected, coverage-adjusted, 0 to 100) | **49.83** |
+| Balanced raw (weighted native scores; not accuracy) | 62.28 |
+| Breadth skill | 48.47 |
+| Requests | 140,620 submitted; 140,299 answered; 321 unsupported; 0 failed |
+| Median request latency | 46.06 ms (this H100 run; not hosted API latency) |
+
+The index is a fixed weighted aggregate over 37 benchmarks in five areas, with chance correction and coverage adjustment. It is not accuracy.
+
+| Area | Skill (points, 0 to 100) |
 | --- | ---: |
 | Knowledge & Reasoning | 34.38 |
 | Language Understanding | 53.85 |
@@ -79,86 +53,38 @@ part of this evidence. The runner's recorded median request latency is
 | Tools & Automation | 69.23 |
 | Arts & Human Taste | 34.54 |
 
-Sources and aggregate values for the README's two figures are recorded in
-`assets/v16-evidence.json` in the public repository; no raw predictions accompany the public release.
-The 140,620-request summary above counts all submitted requests. The official
-scorer separately reports 140,178 completed scoreable requests: 140,172 OK and
-6 unsupported. The remaining 442 requests are excluded by the suite's scoring
-contract. These denominators must not be substituted for one another.
+The 140,620 figure counts all submitted requests. The official scorer separately reports 140,178 completed scoreable requests (140,172 OK, 6 unsupported); the other 442 are excluded by the suite's scoring contract. Do not substitute one denominator for the other. Aggregate values are in `assets/v16-evidence.json` of the public repository; raw predictions are not published. No private Full score, JevBench result or leaderboard rank is claimed.
 
-Development consists of 352 cases and was used to select the checkpoint.
-Saved-weight evaluation: 235/352 before training and 254/352 after reload
-(66.76% → 72.16%, +5.40 percentage points). Paired outcomes: 42 corrected,
-23 regressed, 75 wrong both times, 212 correct both times.
+**Development set, not an independent test.** 352 cases. Saved-weight accuracy: 235/352 (66.76%) before training and 254/352 (72.16%) after reload, +5.40 points. Paired outcomes: 42 corrected, 23 regressed, 75 wrong both times, 212 correct both times. The in-memory result at the last update implied 256 correct against 254 after reload; the difference is confined to one slice (67/98 in memory, 65/98 after reload) and its cause is not established.
 
-The in-training selection score at the last update was 65.4599% group macro
-accuracy. It weights groups/families differently from raw accuracy. The
-in-memory result implied 256 correct; saved-weight evaluation produced 254.
-The difference is confined to one development slice (67/98 in memory,
-65/98 after reload);
-no per-case pre-save predictions are available to establish which decisions
-changed. The cause is not established; the reload result is reported separately, without claiming exact numerical parity.
-Public-package parity is a separate technical check against the source
-checkpoint, not a replacement for either development measurement.
+Probability quality on the same set did not improve with accuracy:
 
-Probability quality on development worsened: NLL 0.8650 → 1.0076, Brier
-0.4297 → 0.4481. ECE with ten equal-width bins rose from 6.60% to 19.35%.
-These are descriptive selection-set measurements, not independent estimates.
-There is no independent final-set result for V1.6 in this evidence and no
-controlled causal comparison against the historical Full SFT model.
+| Dev352, T=1 | Before training | After reload |
+| --- | ---: | ---: |
+| Mean NLL (nats, lower is better) | 0.8650 | 1.0076 |
+| Multiclass Brier (lower is better) | 0.4297 | 0.4481 |
+| ECE, 10 equal-width bins | 6.60% | 19.35% |
+
+These are descriptive measurements on the development set, not independent estimates. V1.6 has no independent final-set result and no controlled comparison against the historical Full SFT model, whose evaluation sets and fitted temperature do not carry over to this LoRA model.
 
 ## Limitations
 
-Measured weaknesses include full-state execution and multi-condition
-instructions on development, and uneven sentiment, retrieval and arts
-performance on the public benchmark. A strong aggregate Tools score does not
-establish reliable execution of action sequences. Accuracy depends on option
-count, ordering, wording and domain. High softmax confidence can be wrong. The model
-is intended for decision research and applications with their own validation;
-it does not supply unconstrained generation, vision or a calibrated guarantee.
-A high probability is not a safety or correctness certificate. Validate the
-model on the intended domain and option construction before consequential use.
+- Measured weaknesses: full-state execution and multi-condition instructions on the development set; uneven sentiment, retrieval and arts performance on the public benchmark. A strong Tools score does not establish reliable execution of action sequences.
+- Accuracy depends on option count, order, wording and domain.
+- Probabilities are not calibrated. A high probability can be wrong and is not a safety or correctness certificate.
+- Text only: no free-text generation, vision or hosted endpoint, and no standard Transformers pipeline. The loader is custom.
+- Validate on your own domain and option construction before consequential use.
 
-## Identity and provenance
+## Package identity
 
-- Source run: `jevora-9b-v1.6-01/train-a1`, selected update 71,327.
-- Training input manifest SHA256:
-  `e2ad37143dcba6a709e2b34e57fb40c7d2c182fe75c841480cabb17dfa14012a`.
-- Source checkpoint integrity SHA256:
-  `2d9d995f47529c710169ecf102fe5db4adbbc89e823655029e077a63db930002`.
-- Source weights SHA256:
-  `3b101210ec32f8b6a212843c8fb55ed004b8a70fb8ec4c205e899361a4f3c7f9`.
-- Official scores SHA256:
-  `49cb4b9819946348723780deb6377ffb9de6cacc0a93263f6339136f1c1af6aa`.
+Weights and scores recorded for this checkpoint:
 
-The release exporter verifies weight identity, strips machine-specific metadata
-and creates new package hashes. Source checkpoint hashes do not substitute for
-a package manifest or an immutable publication revision.
+- Checkpoint integrity SHA256: `2d9d995f47529c710169ecf102fe5db4adbbc89e823655029e077a63db930002`
+- Weights SHA256: `3b101210ec32f8b6a212843c8fb55ed004b8a70fb8ec4c205e899361a4f3c7f9`
+- Official scores SHA256: `49cb4b9819946348723780deb6377ffb9de6cacc0a93263f6339136f1c1af6aa`
 
-## Project development
+The release exporter verifies weight identity, strips machine-specific metadata and creates new package hashes. These source hashes do not replace the package `manifest.json` or an immutable Hugging Face revision.
 
-The 0.6B prototype tested supervised updates and checkpoint save/reload. The
-4B stage expanded source-grounded tasks and the LM-head-initialized readout.
-Earlier 9B work used Full SFT and separate development, calibration and final
-splits. Those historical evaluation sets and fitted temperature do not carry
-over to this LoRA model.
+## Local inference
 
-V1.6 expanded the training corpus and completed a LoRA run on one H100, then
-measured the selected research checkpoint on Decision Index public 0.3. Models,
-corpora and evaluations changed between stages. This history does not isolate
-a benefit from model size, LoRA, data volume or any other single factor.
-
-## Local inference contract
-
-The public repository supplies the custom loader and environment lock. Given
-a verified local package, `make example PACKAGE=... DEVICE=cpu` performs one
-decision; `make serve PACKAGE=... DEVICE=cuda` exposes a local `POST /decision`.
-All task text, including the question, goes in `context`; `options` is an
-ordered list of non-empty strings. The response contains `choice` and
-`probabilities` in that same order. The 8192-token limit includes all rendered
-text and options. Over-capacity input is rejected, not truncated.
-
-The service is local and has no authentication. No hosted endpoint or standard
-Transformers text-generation pipeline is supplied. Download instructions and
-immutable package revisions belong to the release README, outside this fixed
-card. Retain earlier packages to reproduce the historical model independently.
+The public repository supplies the custom loader and a locked environment. With a verified local package, `make example PACKAGE=... DEVICE=cpu` runs one decision and `make serve PACKAGE=... DEVICE=cuda` exposes a local `POST /decision`. `options` is an ordered list of non-empty strings; the response has `choice` and `probabilities` in the same order. The 8192-token limit covers all rendered text and options. The local service has no authentication.
