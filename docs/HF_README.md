@@ -46,7 +46,7 @@ A decision model. It reads a request and 2 to 255 ordered options and returns th
 | Probabilities | temperature 1, **uncalibrated** |
 | License | Apache-2.0 (third-party terms: [LICENSES.md](https://github.com/doxanocap/jevora-9b-v1/blob/main/LICENSES.md)) |
 
-[Hugging Face](https://huggingface.co/kadirbekovvv/jevora-9b-v1) · [GitHub](https://github.com/doxanocap/jevora-9b-v1) · [Model card](https://github.com/doxanocap/jevora-9b-v1/blob/main/docs/MODEL_CARD.md) · [Benchmarks](https://github.com/doxanocap/jevora-9b-v1/blob/main/docs/BENCHMARKS.md) · [Licenses](https://github.com/doxanocap/jevora-9b-v1/blob/main/LICENSES.md)
+[Hugging Face](https://huggingface.co/kadirbekovvv/jevora-9b-v1) · [GitHub](https://github.com/doxanocap/jevora-9b-v1) · [Model card](https://github.com/doxanocap/jevora-9b-v1/blob/main/docs/MODEL_CARD.md) · [Benchmarks](https://github.com/doxanocap/jevora-9b-v1/blob/main/docs/BENCHMARKS.md) · [Licenses](https://github.com/doxanocap/jevora-9b-v1/blob/main/LICENSES.md) · [Jevora 27B](https://huggingface.co/kadirbekovvv/jevora-27b-v1)
 
 ## Model details
 
@@ -126,7 +126,7 @@ ranking or a claim of leaderboard acceptance. Sources and SHA256 of the snapshot
 | Arts & Human Taste | 34.54 |
 
 No private Full score, JevBench result or leaderboard rank is claimed. Aggregate values and their sources:
-[`assets/v16-evidence.json`](assets/v16-evidence.json). Raw predictions are not published.
+[`assets/v16-evidence.json`](assets/v16-evidence.json). Per-request answers and probabilities are in the [public results dataset](https://huggingface.co/datasets/kadirbekovvv/jevora-decision-index/tree/main/runs/jevora-v16); task texts are not included.
 
 ## Training
 
@@ -223,4 +223,4 @@ The historical V1 used different evaluation sets and a different recipe; its num
 ## License
 
 [LICENSE](LICENSE) covers project code and derivative weights under Apache-2.0. [LICENSES.md](https://github.com/doxanocap/jevora-9b-v1/blob/main/LICENSES.md) and
-[NOTICE](https://github.com/doxanocap/jevora-9b-v1/blob/main/NOTICE) preserve upstream attribution. The release includes no training data, raw predictions, private machine paths or full research reports.
+[NOTICE](https://github.com/doxanocap/jevora-9b-v1/blob/main/NOTICE) preserve upstream attribution. The release includes no training data, private machine paths or full research reports.

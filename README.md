@@ -19,7 +19,7 @@ A decision model. It reads a request and 2 to 255 ordered options and returns th
 | Probabilities | temperature 1, **uncalibrated** |
 | License | Apache-2.0 (third-party terms: [LICENSES.md](https://github.com/doxanocap/jevora-9b-v1/blob/main/LICENSES.md)) |
 
-[Hugging Face](https://huggingface.co/kadirbekovvv/jevora-9b-v1) · [GitHub](https://github.com/doxanocap/jevora-9b-v1) · [Model card](https://github.com/doxanocap/jevora-9b-v1/blob/main/docs/MODEL_CARD.md) · [Benchmarks](https://github.com/doxanocap/jevora-9b-v1/blob/main/docs/BENCHMARKS.md) · [Licenses](https://github.com/doxanocap/jevora-9b-v1/blob/main/LICENSES.md)
+[Hugging Face](https://huggingface.co/kadirbekovvv/jevora-9b-v1) · [GitHub](https://github.com/doxanocap/jevora-9b-v1) · [Model card](https://github.com/doxanocap/jevora-9b-v1/blob/main/docs/MODEL_CARD.md) · [Benchmarks](https://github.com/doxanocap/jevora-9b-v1/blob/main/docs/BENCHMARKS.md) · [Licenses](https://github.com/doxanocap/jevora-9b-v1/blob/main/LICENSES.md) · [Jevora 27B](https://huggingface.co/kadirbekovvv/jevora-27b-v1)
 
 <p align="center"><a href="#quick-start">Quick start</a> · <a href="#use-cases">Use cases</a> · <a href="#results">Results</a> · <a href="https://huggingface.co/kadirbekovvv/jevora-9b-v1">Details on Hugging Face</a></p>
 

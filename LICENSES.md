@@ -26,6 +26,6 @@ it.
 
 ## Non-published research materials
 
-The training data, evaluation data, predictions and private training and
-evaluation tooling are not published. Apache-2.0 does not grant redistribution
+The training data, evaluation data and private training and evaluation
+tooling are not published. Apache-2.0 does not grant redistribution
 rights for them.
