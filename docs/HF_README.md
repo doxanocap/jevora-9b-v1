@@ -70,7 +70,7 @@ The model package is the `jevora-9b-v1/` folder of this repository, downloaded a
 ```bash
 git clone https://github.com/doxanocap/jevora-9b-v1.git && cd jevora-9b-v1 && uv sync --locked
 
-REVISION=545549b8e8104f1780966ef1c13136abb32712b4
+REVISION=537cacb279edf09577bf2586a667493d988acf8e
 uv run --no-sync hf download kadirbekovvv/jevora-9b-v1 --revision "$REVISION" --local-dir ./models/jevora-v16
 PACKAGE=./models/jevora-v16/jevora-9b-v1
 
@@ -210,10 +210,11 @@ build and publish with private tooling that is not part of the inference reposit
 
 | Version | Development | Independent final | Availability |
 | --- | --- | --- | --- |
-| V1.6 (LoRA), update 71,327 | 254/352 after reload | Not measured | HF revision [`545549b8`](https://huggingface.co/kadirbekovvv/jevora-9b-v1/tree/545549b8e8104f1780966ef1c13136abb32712b4) |
+| V1.6 (LoRA), update 71,327 | 254/352 after reload | Not measured | HF revision [`537cacb2`](https://huggingface.co/kadirbekovvv/jevora-9b-v1/tree/537cacb279edf09577bf2586a667493d988acf8e) |
 | Historical V1 (Full SFT), step 4000 | 515/600 | 517/600 | HF revision `c644b9c7a3b67b7acc3279523e3bee69a4be473d` |
 
-V1.6 package `manifest.json` SHA256: `483a5398d29b48f252d0aa6349946433b1c0b291bad81ce66d47f1f94ea3c6db`. The publication
+V1.6 package `manifest.json` SHA256: `388383e9aa24a1dc63f82f4123733bb81b152d31d0993eb1a8a2fa7dba02bd90`. Revision `537cacb2` replaced
+only `MODEL_CARD.md` and its manifest line in the original `545549b8` package; every weight file is unchanged. The publication
 receipt records 27 verified files; the release operator reported exact tensor parity and three cold CUDA
 research-versus-public loader checks with maximum probability difference 0.0. Matching inference code:
 [GitHub commit `84864f9`](https://github.com/doxanocap/jevora-9b-v1/commit/84864f9a8e8a6642a7b7bc1ab57ee0d5f5297cd2).

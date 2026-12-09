@@ -80,7 +80,7 @@ at a pinned revision and verified before it is loaded.
 ```bash
 git clone https://github.com/doxanocap/jevora-9b-v1.git && cd jevora-9b-v1 && uv sync --locked
 
-REVISION=545549b8e8104f1780966ef1c13136abb32712b4
+REVISION=537cacb279edf09577bf2586a667493d988acf8e
 uv run --no-sync hf download kadirbekovvv/jevora-9b-v1 --revision "$REVISION" --local-dir ./models/jevora-v16
 PACKAGE=./models/jevora-v16/jevora-9b-v1
 

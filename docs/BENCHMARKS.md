@@ -3,8 +3,9 @@
 V1.6's completed **public Decision Index 0.3** run scored **49.83**. This is
 the public suite score, not the organizers' full board score. The completed
 run used the selected research checkpoint. The published package is pinned at
-[HF revision `545549b8`](https://huggingface.co/kadirbekovvv/jevora-9b-v1/tree/545549b8e8104f1780966ef1c13136abb32712b4),
-manifest SHA256 `483a5398d29b48f252d0aa6349946433b1c0b291bad81ce66d47f1f94ea3c6db`.
+[HF revision `537cacb2`](https://huggingface.co/kadirbekovvv/jevora-9b-v1/tree/537cacb279edf09577bf2586a667493d988acf8e),
+manifest SHA256 `388383e9aa24a1dc63f82f4123733bb81b152d31d0993eb1a8a2fa7dba02bd90`
+(only `MODEL_CARD.md` changed from the original `545549b8` package; weights are unchanged).
 The operator reported 924 exact tensors, three cold CUDA research/public
 requests with maximum probability difference 0.0, and remote verification
 PASS. This is bounded package parity, not a repeat of the full benchmark.
