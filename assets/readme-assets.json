@@ -1,0 +1,40 @@
+{
+  "colors": {
+    "ink": "#0B1220",
+    "mist": "#C7D0E0",
+    "paper": "#F4F6FB",
+    "pick": "#FFB020",
+    "signal": "#3D5AFE"
+  },
+  "files_sha256": {
+    "brand/avatar-512.png": "eede9f9215b40c6544c489989af10bc886e455eb5671e7827bc56d00961ce144",
+    "brand/avatar.svg": "ae4c441c1bafd8261fc273415d2dc4322f43d02b835edba886ded4e26a5fb350",
+    "brand/banner-dark.svg": "d9f2440538a661dd468b1f57f5e47a039203eb48fb5f35ebe95a864060b9bbc6",
+    "brand/banner-light.svg": "deb81b9485248eb6939a142abc897843a1d01fe054f8d4a4a4bc5036ea3dd5bb",
+    "brand/favicon-32.png": "5a809201fa6df30eb8ee1556215640b51d1eb9a02458fdeb904896dd90d50301",
+    "brand/favicon.svg": "285742b964460290e4059a9020ee23085875dbc6fe219f07da8fa779d3255e24",
+    "brand/logo-dark.svg": "39fbb227d95249c7fe29fef16268d9ea42f28eca17819214e15e9687e451bfeb",
+    "brand/logo.svg": "dc565ab5e575cc4262ede8f8a7dc35ec37af36490bf617d1c665b8a7adce9e35",
+    "brand/mark-dark.svg": "12322fdec7a9f80a9c0c77388b08b3eb9fc5b8312775fe87024b0de76af2cb0c",
+    "brand/mark.svg": "68399ae7269ef5e4a23e0f977ce7064947a6607fdd9c2850b5e09951fda669ab",
+    "brand/social-preview.png": "98c20dc0c4fb07f74ffe618272065c32fd7680637f69e4b3af674cafb917e12d",
+    "brand/social-preview.svg": "a9757ff2f0186008a4dcce66b843282a601770238e870e03cbf703e0c78654cd",
+    "charts/dev-accuracy-dark.svg": "66cdf6737ddba0a21030a0cf4721292dbc0314109a393979eaac171b9aa45503",
+    "charts/dev-accuracy-light.svg": "31a9c69b4cbc7a3b30b8b8b4789b6e2d98f8f4008e51b561e6462a5aeaaf0ab0",
+    "charts/dev-nll-dark.svg": "227b419322f74df233bdeb84ddfbc652bcde8d2a2610578664a50649541a5495",
+    "charts/dev-nll-light.svg": "469640aaab2090e207b54e2ecfdf173c5b8f6e5ef1ad17182d95012e53379153",
+    "charts/di-areas-dark.svg": "5f317494ecacf6f48df7fe6fc3a50ab3646eeaa3e30b191ff86a2dc194a711f8",
+    "charts/di-areas-light.svg": "1581acafe3b3ee082b99b2853600c60fcbf20f913b68cc004fb2640f63c7df4e",
+    "charts/di-comparison-dark.svg": "ce26d5d6e7bdcb82ba98fbb7e76c4ff1e121697519ce1c09cd5757322be98fe8",
+    "charts/di-comparison-light.svg": "f6ff293e153fcd5fa2ad63823e0334c7af488914e0dd964e60a19287f6302891",
+    "charts/training-loss-dark.svg": "6bcdca75319798332fd7132bbfa4eb907091635a910277044a1033c681663bd1",
+    "charts/training-loss-light.svg": "ef37c6a9250a98e49ce237daf6264f4657f497bb79eacd480bcf1c9d7b13d455"
+  },
+  "fonts": "Space Grotesk, Inter, JetBrains Mono (SIL OFL 1.1), embedded only as text outlines",
+  "format": "jevora-readme-assets-v1",
+  "generator": "scripts/release/readme_assets (private research repository)",
+  "inputs_sha256": {
+    "di-public-0.3-peers.json": "b8f554fa35490f61783f77dc8ecf1b71f33e2616aca52d688dbf6e9f7a429792",
+    "v16-evidence.json": "633fd82d12304cde087f11a5a2dfdceeea2afe7320758d095ba7f2479217bf48"
+  }
+}

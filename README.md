@@ -1,300 +1,136 @@
----
-license: apache-2.0
-language:
-- en
-base_model: Qwen/Qwen3.5-9B
-base_model_relation: finetune
-tags:
-- decision-model
-- multiple-choice
-- choice-probabilities
-- custom-loader
-- lora
-- bf16
----
+<p align="center">
+  <a href="https://huggingface.co/kadirbekovvv/jevora-9b-v1">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-dark.svg">
+      <img alt="jevora. N options in. One choice and a probability for every option. One forward pass." src="assets/brand/banner-light.svg" width="100%">
+    </picture>
+  </a>
+</p>
 
-# Jevora 9B · V1.6
+<h1 align="center">Jevora 9B · V1.6</h1>
 
-A decision model that reads a request and 2–255 ordered options, then returns
-one choice and a probability for every option in a single forward pass.
-The public interface is `POST /decision`: `context` and `options` in;
-zero-based `choice` and ordered `probabilities` out.
+<p align="center">
+  A decision model: give it a request and 2 to 255 options, get one choice and a probability for every option.
+</p>
 
-[Benchmark adapter and reproduction contract](https://github.com/doxanocap/jevora-9b-v1/blob/main/docs/BENCHMARKS.md).
+<p align="center">
+  <a href="https://huggingface.co/kadirbekovvv/jevora-9b-v1"><img alt="Hugging Face" src="https://img.shields.io/badge/Hugging%20Face-model-0B1220"></a>
+  <a href="LICENSE"><img alt="License Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-3D5AFE"></a>
+  <a href="docs/BENCHMARKS.md"><img alt="Decision Index public 0.3: 49.83" src="https://img.shields.io/badge/DI%20public%200.3-49.83-FFB020"></a>
+  <img alt="9.13B parameters" src="https://img.shields.io/badge/params-9.13B-344054">
+</p>
 
-**V1.6 is available.** Download the
-[pinned Hugging Face revision](https://huggingface.co/kadirbekovvv/jevora-9b-v1/tree/545549b8e8104f1780966ef1c13136abb32712b4)
-with the public inference loader. The release operator reported exact tensor
-parity and three cold CUDA research/public-loader checks with maximum
-probability difference 0.0. Remote file verification passed; it did not repeat
-GPU inference or download the weights again. Historical V1 remains available
-at its separate revision below.
+<p align="center">
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#use-cases">Use cases</a> ·
+  <a href="#results">Results</a> ·
+  <a href="#the-jevora-family">Jevora family</a> ·
+  <a href="https://huggingface.co/kadirbekovvv/jevora-9b-v1">Details on Hugging Face</a>
+</p>
 
-- [Inference code](https://github.com/doxanocap/jevora-9b-v1)
-- [Model repository](https://huggingface.co/kadirbekovvv/jevora-9b-v1)
-- [Model card](https://github.com/doxanocap/jevora-9b-v1/blob/main/docs/MODEL_CARD.md)
-- [Aggregate evidence](assets/v16-evidence.json)
+## What it does
 
-## V1.6 results
+One forward pass, no generated text. The context carries the whole task, the options are the
+answers you accept, and the response is the zero-based index of the chosen option plus one
+probability per option, in the order you sent them.
 
-| Measurement | Result | Scope |
-| --- | ---: | --- |
-| Decision Index public 0.3 | **49.83 points** | Chance-corrected, coverage-adjusted index (0–100) |
-| Balanced raw score | 62.28 points | Weighted native scores; not ordinary case accuracy |
-| Request coverage | 99.77% | 140,299 answered / 140,620; 321 unsupported, 0 errors |
-| Development before training | 235/352 · 66.76% | Initialized decision system, same records |
-| Development after saved-weight reload | 254/352 · 72.16% | Selection data, not an independent test |
+```text
+POST /decision
+{"context": "Route this ticket: I was charged twice for order 8841.",
+ "options": ["billing", "shipping", "technical support", "account security"]}
 
-### Similar-size decision models
-
-Selected comparisons on **Decision Index Public**, in points (0–100):
-
-| Model | Parameters | DI Public | Result source |
-| --- | ---: | ---: | --- |
-| GLiDE 9B | 7.94B | 68.77 | [Board](https://github.com/doxanocap/jevora-9b-v1/blob/main/docs/BENCHMARKS.md#model-comparison-sources) |
-| Bespoke Nimble 9B v3 | 9.65B | 57.19 | [Board](https://github.com/doxanocap/jevora-9b-v1/blob/main/docs/BENCHMARKS.md#model-comparison-sources) |
-| Sieve 9B v2 | 9.65B | 53.35 | [Board](https://github.com/doxanocap/jevora-9b-v1/blob/main/docs/BENCHMARKS.md#model-comparison-sources) |
-| **Jevora V1.6** | **9.13B** | **49.83** | [Our saved run](assets/v16-evidence.json) |
-| JPT-9B | 9.65B | 46.96 | [Board](https://github.com/doxanocap/jevora-9b-v1/blob/main/docs/BENCHMARKS.md#model-comparison-sources) |
-| vLLM-SR Decision 2.0 Lux 9B | 9.65B | 46.76 | [Board](https://github.com/doxanocap/jevora-9b-v1/blob/main/docs/BENCHMARKS.md#model-comparison-sources) |
-
-The pinned board snapshot was generated November 6, 2026. Its Public column
-uses the same 37-benchmark 0.3 panel as our run, not the private Full 0.4 score.
-Parameters are reported total/served counts rounded to billions, not trainable
-counts. This is a descriptive cross-run comparison, not a controlled training
-experiment or an official rank for Jevora. Exact sources and counting caveats
-are in [BENCHMARKS](https://github.com/doxanocap/jevora-9b-v1/blob/main/docs/BENCHMARKS.md#model-comparison-sources).
-
-![Decision Index public 0.3: area skill in points on a 0–100 scale](assets/v16-decision-index.svg)
-
-*Figure 1. Five area aggregates from the saved official public 0.3 scores,
-selected update 71,327, T=1. Area skill is chance-corrected and coverage-adjusted;
-it is not accuracy. Sources and figure hashes: [aggregate evidence](assets/v16-evidence.json).*
-
-These are our measured public-suite results for the saved research checkpoint.
-They are not a private Full score or a claim of leaderboard acceptance.
-The run uses the official 0.3 suite and scorer at
-[`25c6ec7`](https://github.com/apolinario/decision-index/tree/25c6ec7b6b5f44a216c63c3a700de3a9c6d6699d).
-
-## What changed
-
-V1.6 starts from the post-trained `Qwen/Qwen3.5-9B` and trains rank-64 LoRA
-adapters plus an LM-head-initialized decision head. The backbone is frozen.
-174.2 million of 9.128 billion parameters are trainable. Backbone weights,
-adapters and the decision head use BF16 storage.
-
-Training used **570,616 presentations** from **380,411 records**, completing
-**71,327 optimizer updates** at global batch 8 on one H100 PCIe. Peak allocated
-GPU memory was 22.3 GiB. The model was selected using development performance.
-
-![Training loss: window mean cross-entropy in nats versus optimizer updates](assets/v16-loss.svg)
-
-*Figure 2. Mean training cross-entropy over 36 windows covering all 71,327
-updates. Windows contain 2,000 updates, except the final 1,327. The first and
-last means are 0.5458 and 0.2584 nats. These are training measurements, not
-independent evaluation results.*
-
-![Dev352: in-training group macro trajectory and separate saved-weight accuracy](assets/v16-development.svg)
-
-*Figure 3. Left: 16 saved in-training evaluations, optimizer updates versus
-group macro accuracy (%). Right: raw accuracy on the same 352 records before
-training and after saved-weight reload, 235/352 and 254/352. Dev352 was used
-for selection. Different weighting and execution states are shown separately;
-this is not an independent final test.*
-
-![Dev352 NLL: in-training trajectory and before-training reference in nats](assets/v16-nll.svg)
-
-*Figure 4. Mean Dev NLL from the 16 in-training evaluations; the dashed line
-marks the before-training value, 0.8650 nats. The final in-training value is
-1.0082; the separate saved-weight reload gives 1.0076 on the same 352
-selection cases. Lower is better. T=1 throughout; no fitted calibration.
-Sources, plotted values and SVG hashes for all figures are in
-[aggregate evidence](assets/v16-evidence.json).*
-
-V1.6 uses **temperature 1 with no fitted calibration**. Higher development
-accuracy did not improve probability quality:
-NLL rose from 0.865 to 1.008. Model probabilities should not be treated as
-calibrated confidence. Multi-step state transitions and instruction execution
-remain weaknesses. The in-memory selected evaluation implied 256/352; the
-saved-weight result is 254/352, with the difference confined to one development slice. The
-cause is not established. [The card](https://github.com/doxanocap/jevora-9b-v1/blob/main/docs/MODEL_CARD.md) describes the weighting,
-reload discrepancy and verification limits.
-
-| Dev probability metric, T=1 | Before training | Saved-weight reload |
-| --- | ---: | ---: |
-| Mean NLL (nats; lower is better) | 0.8650 | 1.0076 |
-| Multiclass Brier (lower is better) | 0.4297 | 0.4481 |
-| ECE, 10 equal-width bins | 6.60% | 19.35% |
-
-These describe the same 352 selection cases; they are not independent test
-estimates or a fitted calibration result.
-
-## From prototype to V1.6
-
-The initial 0.6B experiments established that updates survived checkpoint
-save/reload. The 4B stage added source-grounded decision tasks and exposed gaps
-in close intents and inference. Earlier 9B runs explored Full SFT and separate
-development, calibration and final sets. V1.6 expanded the corpus and used
-LoRA for a complete run on one H100, followed by an external public benchmark.
-
-This progression is a project history, not a controlled scaling comparison:
-models, corpora and evaluation sets changed. It does not establish a causal
-advantage of LoRA over Full SFT or of data volume alone.
-
-## Inference scope
-
-V1.6 accepts at most 8192 tokens after rendering the request and all options.
-Oversized inputs are rejected rather than truncated. It is a text decision
-model with a custom loader, not a standard chat/generation pipeline. No hosted
-endpoint, vision support or generated reasoning trace is advertised.
-
-The public repository contains inference code, documentation and aggregate
-figures. Training data, raw predictions and private research tooling are not
-included. [LICENSES.md](LICENSES.md) separates code/weight licensing from the
-source datasets' own terms.
-
-## Install and use
-
-Use the public inference repository and its locked Python 3.13 environment:
-
-```bash
-git clone https://github.com/doxanocap/jevora-9b-v1.git
-cd jevora-9b-v1
-uv sync --locked
+-> {"choice": <index of the chosen option>, "probabilities": [<p0>, <p1>, <p2>, <p3>]}
 ```
 
-### Use a verified V1.6 package
+The response shape is the real contract. Values are not shown here until they are measured on
+the published package; see [Use cases](#use-cases).
 
-Download the exact published revision into a fresh directory:
+## Results
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/charts/di-comparison-dark.svg">
+    <img alt="Decision Index public 0.3, skill points: GLiDE 9B 68.77, Bespoke Nimble 9B v3 57.19, Sieve 9B v2 53.35, Jevora 9B V1.6 49.83, JPT-9B 46.96, vLLM-SR Decision 2.0 Lux 9B 46.76" src="assets/charts/di-comparison-light.svg" width="760">
+  </picture>
+</p>
+
+Skill points are chance-corrected and coverage-adjusted, 0 to 100; they are not accuracy.
+Jevora is our own saved run on the public 0.3 panel; the other rows come from the organizers'
+board snapshot of 2026-11-06. This is a descriptive comparison of separate runs, not an official
+rank. Sources and hashes: [BENCHMARKS](docs/BENCHMARKS.md#model-comparison-sources),
+[`assets/di-public-0.3-peers.json`](assets/di-public-0.3-peers.json).
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/charts/di-areas-dark.svg">
+    <img alt="Jevora 9B V1.6 by area, skill points: Tools and automation 69.2, Retrieval and classification 54.5, Language understanding 53.8, Arts and human taste 34.5, Knowledge and reasoning 34.4" src="assets/charts/di-areas-light.svg" width="760">
+  </picture>
+</p>
+
+Tools and automation is the strongest area; knowledge and reasoning is the weakest. Probabilities
+are not calibrated (temperature 1). Training, loss, NLL, calibration and every caveat are on the
+[model card on Hugging Face](https://huggingface.co/kadirbekovvv/jevora-9b-v1).
+
+## Use cases
+
+Each case is a short `context` plus the `options` you accept. Replace the text with your own.
+The five requests below are also in [`examples/use-cases.jsonl`](examples/use-cases.jsonl).
+
+| Use case | Context (short) | Options | You get |
+| --- | --- | --- | --- |
+| Ticket routing | "I was charged twice for order 8841..." | billing, shipping, technical support, account security | index of the team + probability per team |
+| Agent tool choice | "What will the weather be in Almaty tomorrow morning?" | `get_weather(city, date)`, `web_search(query)`, `send_email(to, body)`, `calculator(expression)` | index of the next tool + probability per tool |
+| Classification | "The battery lasts two days, but the screen scratches very easily." | positive, mixed, negative | index of the label + probability per label |
+| Answer ranking | "How do I restart my home router?" | three candidate replies | index of the best reply + probability per reply |
+| LLM judge | a source sentence and two summaries | A, B | index of the faithful summary + probability per summary |
+
+Real outputs for these five requests have not been published yet; they will be added after a run
+on the released package.
+
+## Quick start
+
+Python 3.13 and [uv](https://docs.astral.sh/uv/). The model package is downloaded from Hugging Face
+at a pinned revision and verified before it is loaded.
 
 ```bash
-HF_REPO_ID=kadirbekovvv/jevora-9b-v1
-HF_REVISION=545549b8e8104f1780966ef1c13136abb32712b4
-MODEL_DIR=./models/jevora-v16-545549b8
+git clone https://github.com/doxanocap/jevora-9b-v1.git && cd jevora-9b-v1 && uv sync --locked
 
-uv run --no-sync hf download "$HF_REPO_ID" --revision "$HF_REVISION" --local-dir "$MODEL_DIR"
-PACKAGE="$MODEL_DIR/jevora-9b-v1"
+REVISION=545549b8e8104f1780966ef1c13136abb32712b4
+uv run --no-sync hf download kadirbekovvv/jevora-9b-v1 --revision "$REVISION" --local-dir ./models/jevora-v16
+PACKAGE=./models/jevora-v16/jevora-9b-v1
+
 make verify-package PACKAGE="$PACKAGE"
-make example PACKAGE="$PACKAGE" DEVICE=cpu
-make serve PACKAGE="$PACKAGE" DEVICE=cuda
+make serve PACKAGE="$PACKAGE" DEVICE=cuda      # http://127.0.0.1:8080/decision
 ```
 
-Package `manifest.json` SHA256:
-`483a5398d29b48f252d0aa6349946433b1c0b291bad81ce66d47f1f94ea3c6db`.
-The publication receipt records 27 verified files, including five
-LFS content hashes. The matching checked inference code is
-[GitHub commit `84864f9`](https://github.com/doxanocap/jevora-9b-v1/commit/84864f9a8e8a6642a7b7bc1ab57ee0d5f5297cd2).
-There is no implicit download or default model selection. The next section
-selects the older model deliberately.
-
-### Historical V1 download
-
-The download command retrieves the complete model repository into `MODEL_DIR`;
-the loader is then given the package subdirectory explicitly.
-
 ```bash
-HF_REPO_ID=kadirbekovvv/jevora-9b-v1
-MODEL_DIR=./models/jevora-9b-v1
-HF_REVISION=c644b9c7a3b67b7acc3279523e3bee69a4be473d
-
-uv run --no-sync hf download "$HF_REPO_ID" --revision "$HF_REVISION" --local-dir "$MODEL_DIR"
-make verify-package PACKAGE="$MODEL_DIR/jevora-9b-v1"
-make example PACKAGE="$MODEL_DIR/jevora-9b-v1" DEVICE=cpu
-make serve PACKAGE="$MODEL_DIR/jevora-9b-v1" DEVICE=cuda
-```
-
-Use a fresh `MODEL_DIR` for each revision; keep earlier downloads for rollback.
-The published revision above remains usable independently of later releases.
-The top-level repository files are documentation and licensing material; the verified model
-package is exactly `MODEL_DIR/jevora-9b-v1`.
-The historical BF16 weights are approximately 18 GB. Leave disk space for the
-downloaded package and provide additional RAM or VRAM beyond the raw weight size; this
-project does not claim a universal minimum.
-
-The example and server commands run against the package you select, not a
-default model revision. **The pinned package above is V1, not V1.6.**
-
-`make serve` exposes `POST /decision` on `127.0.0.1:8080`. Its request is
-`{"context": "...", "options": ["...", "..."]}`; its response is
-`{"choice": 0, "probabilities": [0.7, 0.3]}`. Option order is semantic: the
-returned `choice` is the zero-based index in the submitted array. The loader
-rejects missing, modified or incomplete packages before weights are loaded.
-
-Use `make api-check PACKAGE="$MODEL_DIR/jevora-9b-v1" DEVICE=cuda` for a
-local HTTP contract check.
-It validates a real loaded package, but does not call an external API.
-
-### One decision
-
-After `make serve`, submit one request from a second terminal:
-
-```bash
-curl -sS http://127.0.0.1:8080/decision \
-  -H 'content-type: application/json' \
+curl -sS http://127.0.0.1:8080/decision -H 'content-type: application/json' \
   -d '{"context":"Milo signed invoice 19.","options":["Milo signed invoice 19.","Milo signed invoice 18."]}'
 ```
 
-The response contains a zero-based `choice` and a `probabilities` array in the
-same order as the supplied options.
+Input is limited to 8192 rendered tokens and oversized requests are rejected, not truncated.
+There is no hosted endpoint and no authentication in the local server. Full installation notes,
+download sizes and the historical V1 package are on [Hugging Face](https://huggingface.co/kadirbekovvv/jevora-9b-v1).
 
-All task text, including the question, belongs in `context`. There is no
-separate `question` field. Empty options, fewer than two or more than 255
-options, and inputs beyond the package's rendered token limit are rejected.
-The historical release limit is 1024 tokens, including options and prompt.
-The local server supplies no authentication or hosted inference service.
+## The Jevora family
 
-### Versions and evidence
+| Model | Base | Parameters | Decision Index public 0.3 | Status |
+| --- | --- | ---: | ---: | --- |
+| **Jevora 9B · V1.6** | Qwen3.5-9B | 9.13B | **49.83** | Published, this repository |
+| Jevora 27B · V1.7 | Qwen3.5-27B | 27.36B | 59.52 | In preparation, not yet public |
 
-| Public version | Source run | Development | Independent final | Availability |
-| --- | --- | --- | --- | --- |
-| Historical V1 (Full SFT) | `9b-v1-full-g1-01`, selected step 4000 | 515/600 | 517/600 | Recorded historical HF revision pinned above |
-| V1.6 (LoRA) | `train-a1`, selected step 71327 | 254/352 after reload | Not measured in this release evidence | Published at pinned HF revision above; operator package/remote checks passed |
+Separate repositories and separate runs; the rows differ in base model, training run and
+checkpoint, so the difference is not a controlled scaling result. The 27B score is a research
+run on the same public 0.3 panel and is not yet backed by a published package.
 
-The source run is a historical training identifier. An experiment namespace
-groups research artifacts; neither automatically defines a public model name.
-Package format revisions describe serialization, not a new trained model.
+## Links
 
-## Model repository layout
+[Model on Hugging Face](https://huggingface.co/kadirbekovvv/jevora-9b-v1) ·
+[Model card](docs/MODEL_CARD.md) ·
+[Benchmark contract](docs/BENCHMARKS.md) ·
+[Licenses](LICENSES.md) ·
+[Aggregate evidence](assets/v16-evidence.json)
 
-The Hugging Face repository keeps public documentation and licensing material
-outside the manifest-covered package:
-
-```text
-README.md                 # Hugging Face model card, license: apache-2.0
-LICENSE
-NOTICE
-LICENSES.md
-assets/                   # aggregate figures only
-jevora-9b-v1/             # verified package root
-  checkpoint/
-  calibration.json
-  inference-config.json
-  manifest.json
-  MODEL_CARD.md
-```
-
-Do not manually replace `MODEL_CARD.md` or another manifest-covered file
-inside an assembled package: that makes its `manifest.json` invalid. Release
-maintainers build and publish only with the private release tooling; it is not
-part of this inference repository.
-
-## Historical results and licensing
-
-The historical Full SFT model had a separate 600-case development result of
-515/600 and an independent final result of 517/600, with fitted temperature
-1.7484084899282697. Those measurements use different records and a different
-training recipe; they are not a before/after comparison with V1.6.
-Historical figure hashes and their evidence limitations remain in
-[assets/evidence.json](assets/evidence.json). The four historical SVG files are
-retained for earlier release references and are not presented as V1.6 results.
-
-[The model card](https://github.com/doxanocap/jevora-9b-v1/blob/main/docs/MODEL_CARD.md) describes architecture, training, source
-identities and limitations. [BENCHMARKS](https://github.com/doxanocap/jevora-9b-v1/blob/main/docs/BENCHMARKS.md) describes the official
-runner, metric denominators and reproduction inputs. No private Full score,
-JevBench result or leaderboard rank is claimed.
-
-[LICENSE](LICENSE) covers project code and derivative weights under Apache-2.0.
-[LICENSES.md](LICENSES.md) and [NOTICE](NOTICE) preserve upstream attribution.
-The inference release does not grant rights to redistribute the training
-sources. This repository exports no raw predictions, training data, private
-machine paths or full research reports.
+Code and weights are Apache-2.0 ([LICENSE](LICENSE)); source datasets keep their own terms
+([LICENSES.md](LICENSES.md), [NOTICE](NOTICE)). Training data, raw predictions and private research
+tooling are not in this repository.

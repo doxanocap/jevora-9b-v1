@@ -1,0 +1,27 @@
+{
+  "format": "jevora-di-public-peers-v1",
+  "benchmark": "Decision Index public 0.3, skill points (0-100), chance-corrected and coverage-adjusted",
+  "snapshot": {
+    "space": "multimodalart/jev-decision-index",
+    "commit": "e05cd04cad2b4f8d6c34aaa486ff88f1a9584942",
+    "generated_utc": "2026-11-06T09:05:08Z",
+    "files_sha256": {
+      "data/v03.json": "461908473d85078e547ad99b621da22fe5549adc6fbbb0398b8455380674f39c",
+      "data/index.json": "66d257218ef2f6d472fb65304b5afbe2ef7d5e3d5d26364478d56a0709b9be5c"
+    },
+    "read": "models[].pub in v03.json; models[].meta.served_params in index.json",
+    "checked": "values re-read from both pinned files on 2026-12-09; hashes match docs/BENCHMARKS.md"
+  },
+  "models": [
+    {"name": "GLiDE 9B", "engine": "glide-9b", "public_skill": 68.77, "params": 7936684544},
+    {"name": "Bespoke Nimble 9B v3", "engine": "nimble-v3", "public_skill": 57.19, "params": 9650000000},
+    {"name": "Sieve 9B v2", "engine": "sieve-9b-plus", "public_skill": 53.35, "params": 9653104368},
+    {"name": "JPT-9B", "engine": "jpt-9b", "public_skill": 46.96, "params": 9653104368},
+    {"name": "vLLM-SR Decision 2.0 Lux 9B", "engine": "decision-2.0-lux-9b", "public_skill": 46.76, "params": 9650000000}
+  ],
+  "jevora": {
+    "name": "Jevora 9B V1.6",
+    "source": "assets/v16-evidence.json: decision_index.primary_score",
+    "note": "Own saved run on the same public 0.3 panel; not an official board row."
+  }
+}
